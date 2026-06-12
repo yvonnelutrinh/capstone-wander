@@ -5,7 +5,14 @@ import axios from "axios";
 import { SERVER_PORT, SERVER_URL } from "../../App";
 
 export default function BreatheAnimation() {
-  const { innerWidth } = window;
+  const [innerWidth, setInnerWidth] = useState(window.innerWidth);
+
+  // keep the wave sized to the viewport on resize/rotation
+  useEffect(() => {
+    const handleResize = () => setInnerWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const lineCount = 20;
   const width = 3000;

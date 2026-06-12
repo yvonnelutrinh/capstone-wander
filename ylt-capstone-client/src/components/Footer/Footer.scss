@@ -16,9 +16,12 @@
 
   &__content {
     display: flex;
-    width: 100vw;
+    width: 100%;
     justify-content: center;
-    padding: 1.5rem 2rem 2rem 2rem;
+    padding: 1rem 1rem 1.25rem 1rem;
     align-items: end;
+    @include tablet {
+      padding: 1.5rem 2rem 2rem 2rem;
+    }
   }
 }

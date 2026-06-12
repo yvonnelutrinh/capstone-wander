@@ -3,11 +3,14 @@
 
 .card {
   width: 100%;
+  min-width: 0; // allow flex shrinking on narrow screens
   padding: 1rem;
   max-width: 100%;
   height: auto;
-  min-height: 10rem;
-  // font-size: 3.125rem;
+  min-height: 8rem;
+  font-size: clamp(1.25rem, 5vw, 2.5rem); // fluid type below tablet
+  text-align: center;
+  overflow-wrap: break-word;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,6 +20,7 @@
   font-weight: 600;
   @include tablet {
     width: 20rem;
+    min-height: 10rem;
     font-size: 2.5rem;
   }
 }

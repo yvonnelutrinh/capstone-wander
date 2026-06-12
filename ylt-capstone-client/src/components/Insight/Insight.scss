@@ -4,12 +4,21 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin: 0 2rem 3rem 2rem;
+  margin: 0 1rem 3rem 1rem;
+  width: clamp(10rem, 60vw, 24rem); // scale the form with the viewport
+  @include tablet {
+    margin: 0 2rem 3rem 2rem;
+  }
 
   &__form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
+    input {
+      width: 100%;
+      min-width: 0;
+    }
   }
 
   &__button {

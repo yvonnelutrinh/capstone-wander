@@ -7,6 +7,7 @@
   border: 1px solid var(--border-color);
   border-radius: 1rem;
   width: 100%;
+  max-width: 100%;
   flex-wrap: wrap;
   @include tablet {
     padding: 1rem 2rem;
@@ -36,6 +37,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
+    min-width: 0; // let the slider shrink instead of overflowing
   }
 
   &__channel-id {
@@ -74,6 +76,7 @@
     flex-grow: 1;
     appearance: none;
     width: 100%;
+    min-width: 0;
     height: 8px;
     background: var(--color);
     outline: none;

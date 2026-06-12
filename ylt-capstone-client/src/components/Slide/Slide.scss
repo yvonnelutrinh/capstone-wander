@@ -5,12 +5,18 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: 1.25rem;
+  max-width: 60rem; // keep headings readable on very wide screens
+  @include tablet {
+    padding: 2rem;
+  }
 
   &__buttons {
     display: flex;
     flex-direction: row;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.5rem;
     padding-top: 1rem;
     @include tablet {
       padding-top: 2rem;

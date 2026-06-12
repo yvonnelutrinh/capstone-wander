@@ -1,6 +1,6 @@
 .main {
   display: flex;
   flex-direction: column;
-  width: 100vw;
+  width: 100%; // 100vw can overflow horizontally when scrollbars are present
   align-items: center;
 }
