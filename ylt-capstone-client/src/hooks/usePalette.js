@@ -11,7 +11,8 @@ export const DEFAULT_PALETTE = [
 
 // The visitor's palette from the server, or the default colours until it
 // loads (or if the request fails or returns something unexpected).
-export function usePalette() {
+// Changing refreshKey fetches it again.
+export function usePalette(refreshKey) {
   const [palette, setPalette] = useState(DEFAULT_PALETTE);
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function usePalette() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshKey]);
 
   return palette;
 }
