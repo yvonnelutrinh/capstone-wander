@@ -2,7 +2,7 @@ import { Router } from "express";
 import chroma from "chroma-js";
 import initKnex from "knex";
 import configuration from "../knexfile.js";
-import crypto from "crypto";
+import { getVisitor } from "../lib/visitor.js";
 const knex = initKnex(configuration);
 const router = Router();
 
@@ -44,20 +44,9 @@ const generatePalette = (seedColor, style = 'default') => {
         .colors(5, 'hex');
 }
 
-const getIpHash = (req) => {
-    const forwarded = req.headers["x-forwarded-for"];
-    if (forwarded) {
-        return forwarded.split(",")[0].trim(); // get first IP in the list
-    }
-    const ip = req.connection?.remoteAddress || req.socket?.remoteAddress || "unknown";
-    const userAgent = req.headers["user-agent"] || "unknown";
-    const hash = crypto.createHash("sha256").update(ip + userAgent).digest("hex");
-    return { ip, hash };
-};
-
 const storeIpAgent = async (req, palette) => {
     try {
-        const { ip, hash } = getIpHash(req);
+        const { ip, hash } = getVisitor(req);
         const userData = {
             ip,
             machine: hash,
@@ -78,16 +67,19 @@ const storeIpAgent = async (req, palette) => {
 }
 
 router.route('/').get(async (req, res) => {
-    const { ip, hash } = getIpHash(req);
-    const existingUser = await knex("users")
-        .where({ ip: ip, machine: hash }).first();
-    if (existingUser) {
-        res.status(200).send(existingUser.palette);
-    } else {
+    try {
+        const { ip, hash } = getVisitor(req);
+        const existingUser = await knex("users")
+            .where({ ip: ip, machine: hash }).first();
+        if (existingUser) {
+            return res.status(200).send(existingUser.palette);
+        }
         const randomColor = Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
         const palette = generatePalette(randomColor);
         await storeIpAgent(req, palette);
         res.status(200).send(palette);
+    } catch (error) {
+        res.status(500).json({ message: `Unable to retrieve palette: ${error}` });
     }
 }).post(async (req, res) => {
     try {

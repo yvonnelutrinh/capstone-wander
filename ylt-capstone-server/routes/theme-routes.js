@@ -1,24 +1,13 @@
 import { Router } from "express";
 import initKnex from "knex";
 import configuration from "../knexfile.js";
-import crypto from "crypto";
+import { getVisitor } from "../lib/visitor.js";
 const knex = initKnex(configuration);
 const router = Router();
 
-const getIpHash = (req) => {
-    const forwarded = req.headers["x-forwarded-for"];
-    if (forwarded) {
-        return forwarded.split(",")[0].trim(); // get first IP in the list
-    }
-    const ip = req.connection?.remoteAddress || req.socket?.remoteAddress || "unknown";
-    const userAgent = req.headers["user-agent"] || "unknown";
-    const hash = crypto.createHash("sha256").update(ip + userAgent).digest("hex");
-    return { ip, hash };
-};
-
 const storeIpAgent = async (req, theme) => {
     try {
-        const { ip, hash } = getIpHash(req);
+        const { ip, hash } = getVisitor(req);
         const userData = {
             ip,
             machine: hash,
@@ -49,15 +38,18 @@ const storeIpAgent = async (req, theme) => {
 }
 
 router.route('/').get(async (req, res) => {
-    const { ip, hash } = getIpHash(req);
-    const existingUser = await knex("users")
-        .where({ ip, machine: hash }).first();
-    if (existingUser) {
-        res.status(200).send(existingUser.theme);
-    } else {
+    try {
+        const { ip, hash } = getVisitor(req);
+        const existingUser = await knex("users")
+            .where({ ip, machine: hash }).first();
+        if (existingUser) {
+            return res.status(200).send(existingUser.theme);
+        }
         const defaultTheme = "dark";
         await storeIpAgent(req);
         res.status(200).send(defaultTheme);
+    } catch (error) {
+        res.status(500).json({ message: `Unable to retrieve theme: ${error}` });
     }
 }).post(async (req, res) => {
     const { theme } = req.body;

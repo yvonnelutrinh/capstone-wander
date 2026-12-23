@@ -20,9 +20,11 @@ export default function ToggleTheme() {
   };
 
   const sendTheme = async (newTheme) => {
-    await api.post("/theme", {
-      theme: newTheme,
-    }); // Save default to backend
+    try {
+      await api.post("/theme", { theme: newTheme });
+    } catch (error) {
+      console.error("Error saving theme to backend:", error);
+    }
   };
 
   // check for browser default on initial load
