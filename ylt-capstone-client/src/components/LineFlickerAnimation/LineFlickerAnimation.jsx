@@ -1,19 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import "./LineFlickerAnimation.scss";
-import axios from "axios";
-import { SERVER_URL, SERVER_PORT } from "../../App";
+import { usePalette } from "../../hooks/usePalette";
 
 export default function LineFlickerAnimation() {
   const [lines, setLines] = useState([]);
   const numLines = 30;
-  const [colorPalette, setColorPalette] = useState([
-    "#5E7B6C",
-    "#8CA39B",
-    "#3D5A4F",
-    "#A2B9B0",
-    "#768F81",
-  ]);
+  const colorPalette = usePalette();
 
   // create lines when component mounts
   useEffect(() => {
@@ -22,20 +15,6 @@ export default function LineFlickerAnimation() {
       offset: Math.random() * 100, // random offset for variation
     }));
     setLines(generatedLines);
-  }, []);
-
-  // fetch color palette from server
-  useEffect(() => {
-    const fetchPalette = async () => {
-      try {
-        const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/colors`);
-        setColorPalette(response.data);
-      } catch (error) {
-        console.error("Failed to fetch color palette:", error);
-      }
-    };
-
-    fetchPalette();
   }, []);
 
   // interpolate palette colors

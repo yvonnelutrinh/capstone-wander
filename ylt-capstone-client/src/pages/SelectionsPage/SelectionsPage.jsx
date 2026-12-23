@@ -1,7 +1,6 @@
 import "./SelectionsPage.scss";
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { SERVER_URL, SERVER_PORT } from "../../App";
+import { api } from "../../utils/api";
 import NextButton from "../../components/NextButton/NextButton";
 
 // default colors for duotone gradient palette generation
@@ -36,13 +35,10 @@ export default function SelectionsPage() {
     try {
       if (palette.length === 0) {
         //generate random color palette
-        const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/colors`);
+        const response = await api.get("/colors");
         setPalette(response.data);
       } else {
-        const response = await axios.post(
-          `${SERVER_URL}:${SERVER_PORT}/colors`,
-          { seedColor }
-        );
+        const response = await api.post("/colors", { seedColor });
         setPalette(response.data);
       }
     } catch (error) {

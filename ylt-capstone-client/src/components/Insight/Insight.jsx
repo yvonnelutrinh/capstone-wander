@@ -1,7 +1,6 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { SERVER_PORT, SERVER_URL } from "../../App";
+import { api } from "../../utils/api";
 import "./Insight.scss";
 
 export default function Insight() {
@@ -13,8 +12,7 @@ export default function Insight() {
     const getResponse = async () => {
       if (insight !== "") {
         try {
-          const response = await axios.post(
-            `${SERVER_URL}:${SERVER_PORT}/insight`,
+          const response = await api.post("/insight",
             {
               insight: insight,
             }

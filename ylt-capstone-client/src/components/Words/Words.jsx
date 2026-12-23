@@ -1,6 +1,5 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { SERVER_PORT, SERVER_URL } from "../../App";
+import { api } from "../../utils/api";
 import CompareCard from "../CompareCard/CompareCard";
 import LinePulseAnimation from "../LinePulseAnimation/LinePulseAnimation";
 import "./Words.scss";
@@ -13,7 +12,7 @@ export default function Words({ showWordButtons, wordsFinalized }) {
 
   async function fetchWords() {
     try {
-      const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/words`);
+      const response = await api.get("/words");
       setWords(response.data);
     } catch (error) {
       console.error("Error fetching words:", error);

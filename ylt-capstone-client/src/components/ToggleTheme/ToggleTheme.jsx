@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Color from "colorjs.io";
 import "./ToggleTheme.scss";
-import { SERVER_PORT, SERVER_URL } from "../../App";
+import { api } from "../../utils/api";
 
 export default function ToggleTheme() {
   const [theme, setTheme] = useState(() => {
@@ -21,7 +20,7 @@ export default function ToggleTheme() {
   };
 
   const sendTheme = async (newTheme) => {
-    await axios.post(`${SERVER_URL}:${SERVER_PORT}/theme`, {
+    await api.post("/theme", {
       theme: newTheme,
     }); // Save default to backend
   };
@@ -31,7 +30,7 @@ export default function ToggleTheme() {
     const loadTheme = async () => {
       try {
 
-        const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/theme`);
+        const response = await api.get("/theme");
         if (
           response.data &&
           (response.data === "light" || response.data === "dark")

@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import "./BreatheAnimation.scss";
-import axios from "axios";
-import { SERVER_PORT, SERVER_URL } from "../../App";
+import { usePalette } from "../../hooks/usePalette";
 
 export default function BreatheAnimation() {
   const [innerWidth, setInnerWidth] = useState(window.innerWidth);
@@ -17,27 +16,7 @@ export default function BreatheAnimation() {
   const lineCount = 20;
   const width = 3000;
   const height = innerWidth > 1024 ? 1500 : 3500;
-  const [colorPalette, setColorPalette] = useState([
-    "#5E7B6C",
-    "#8CA39B",
-    "#3D5A4F",
-    "#A2B9B0",
-    "#768F81",
-  ]);
-
-  // fetch color palette from server
-  useEffect(() => {
-    const fetchPalette = async () => {
-      try {
-        const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/colors`);
-        setColorPalette(response.data);
-      } catch (error) {
-        console.error("Failed to fetch color palette:", error);
-      }
-    };
-
-    fetchPalette();
-  }, []);
+  const colorPalette = usePalette();
 
   // generate wave pts w diagonal line motion
   const generateWavePoints = (index) => {
