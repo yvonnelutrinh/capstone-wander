@@ -27,11 +27,10 @@ export default function ToggleTheme() {
     }
   };
 
-  // check for browser default on initial load
+  // load the saved theme, falling back to the browser preference
   useEffect(() => {
     const loadTheme = async () => {
       try {
-
         const response = await api.get("/theme");
         if (
           response.data &&
@@ -57,7 +56,7 @@ export default function ToggleTheme() {
     };
     loadTheme();
   }, []);
-  // toggle theme
+  // apply the theme and persist it
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
@@ -84,7 +83,6 @@ export default function ToggleTheme() {
     // gradually adjust toward black/white until it passes contrast
     const contrastWithBlack = bgColor.contrast(new Color("black"), "WCAG21");
     const contrastWithWhite = bgColor.contrast(new Color("white"), "WCAG21");
-    // define targetColor as black or white
     let targetColor;
     if (contrastWithBlack > contrastWithWhite) {
       targetColor = new Color("black"); // black provides better contrast
@@ -100,7 +98,7 @@ export default function ToggleTheme() {
       textColor = textColor.mix(targetColor, mixAmount); // adjust towards target black/white
       contrastRatio = bgColor.contrast(textColor, "WCAG21");
 
-      // if contrast is improving, return new textColor
+      // stop as soon as contrast passes
       if (contrastRatio >= 8.59) {
         return textColor;
       }

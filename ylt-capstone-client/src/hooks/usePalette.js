@@ -9,8 +9,7 @@ export const DEFAULT_PALETTE = [
   "#768F81",
 ];
 
-// The visitor's palette from the server, or the default colours until it
-// loads (or if the request fails or returns something unexpected).
+// Default colours until the server palette loads, or if it fails.
 // Changing refreshKey fetches it again.
 export function usePalette(refreshKey) {
   const [palette, setPalette] = useState(DEFAULT_PALETTE);

@@ -15,7 +15,6 @@ const STOPS = [
   { path: "/end", name: "reflect", hint: "receive your proverb" },
 ];
 
-// Spread the palette across the stops.
 function getStopColors(palette) {
   return STOPS.map(
     (_, i) =>

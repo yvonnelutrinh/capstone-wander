@@ -1,6 +1,3 @@
-// Proverb generation with Gemini: tries several models, validates the output,
-// and falls back to a canned proverb so the client always gets a message.
-
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
 // Tried in order. If all fail, we ask the API which models exist and try those.
@@ -75,7 +72,6 @@ async function tryModel(model, prompt, apiKey) {
   }
 }
 
-// Ask the API which text-generation models this key can use right now.
 async function discoverModels(apiKey, exclude) {
   try {
     const res = await fetchWithTimeout(`${GEMINI_BASE}/models?pageSize=200`, {

@@ -5,7 +5,6 @@ import "./Insight.scss";
 
 const CLIENT_TIMEOUT_MS = 30000;
 
-// Used if the server is unreachable or returns something unexpected.
 const FALLBACK_PROVERB =
   "A wandering mind finds unseen paths; the journey within reveals the way forward.";
 

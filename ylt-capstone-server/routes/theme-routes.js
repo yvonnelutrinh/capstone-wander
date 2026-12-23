@@ -22,15 +22,6 @@ const storeIpAgent = async (req, theme) => {
             theme,
             palette: JSON.stringify(existingUser.palette)
         }).where({ id: existingUser.id })
-        
-        // await knex("users")
-        //     .insert(userData)
-        //     .onConflict(["machine", "ip"])
-        //     .merge({
-        //         "ip": userData.ip,
-        //         "theme": userData.theme,
-        //         "updated_at": knex.fn.now()
-        //     });
 
     } catch (error) {
         console.error(`Error logging user: ${error}`);
