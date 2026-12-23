@@ -1,26 +1,30 @@
 @use "../../styles/partials/mixins" as *;
 @use "../../styles/partials/variables" as *;
 
-.card {
-  width: 100%;
-  min-width: 0; // allow flex shrinking on narrow screens
+// Fixed-size cards: sized from the viewport, never from the words or the
+// heading above, so they don't jump around between slides.
+.compare-card {
+  flex: 1 1 0; // equal share of the row, ignoring content width
+  min-width: 0;
+  max-width: 20rem;
+  height: 10rem;
   padding: 1rem;
-  max-width: 100%;
-  height: auto;
-  min-height: 8rem;
-  font-size: clamp(1.25rem, 5vw, 2.5rem); // fluid type below tablet
-  text-align: center;
-  overflow-wrap: break-word;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 1.25rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  overflow: hidden;
+  overflow-wrap: anywhere; // keep long words inside the card
   font-family: $font-secondary;
   font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+
   @include tablet {
-    width: 20rem;
-    min-height: 10rem;
+    height: 12rem;
+    font-size: 2.25rem;
+  }
+  @include desktop {
     font-size: 2.5rem;
   }
 }

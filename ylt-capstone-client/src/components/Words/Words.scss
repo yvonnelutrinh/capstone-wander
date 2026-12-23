@@ -3,24 +3,27 @@
 .words {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap; // let cards stack on very narrow screens instead of overflowing
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  max-width: 100%;
-  margin: 0 1.5rem 7rem 1.5rem;
+  // Explicit width so the row doesn't shrink-wrap to the heading above.
+  width: 100vw;
+  max-width: 56rem;
+  padding: 0 1rem; // spacing as padding so the row never exceeds the viewport
+  margin: 0 0 7rem 0;
 
   @include tablet {
-    flex-wrap: nowrap;
     gap: 3rem;
     padding: 0 3rem 4rem 3rem;
     margin: 0rem;
   }
 }
 
+// Always takes up the same space, even after the buttons go away, so the
+// cards stay the same size.
 .buttons {
+  flex: 0 0 3.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
 }
