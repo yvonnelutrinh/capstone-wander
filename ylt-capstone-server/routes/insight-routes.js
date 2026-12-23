@@ -1,34 +1,31 @@
 import { Router } from "express";
-import 'dotenv/config';
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import "dotenv/config";
+import {
+  generateProverb,
+  MAX_INPUT_CHARS,
+  randomFallback,
+} from "../lib/proverb.js";
 
 const router = Router();
-const API_KEY = process.env.GEMINI_API_KEY;
-const genAI = new GoogleGenerativeAI(API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
-//helper function to call gemini
-const analyzeInsight = async (insight) => {
-    try {
-        const prompt = `You are a wise wizard, capable of distilling any input, no matter how nonsensical, into a two-sentence proverb. The first sentence should directly address the provided insight, and the second should offer a related, yet distinct, consideration for the inquirer. Your output must *exclusively* be a proverb, and nothing else. Respond to the following input with a proverb: ${insight}`;
-        const response = await model.generateContent(prompt);
-        const analysis = response.response.text();
-        return analysis;
-    } catch (err) {
-        console.error(`Error: ${err.message}`);
-        setError(`Error: ${err.message}`);
-
-    };
-}
-
+// Always responds with { proverb, fallback } so the client has something to show.
 router.post("/", async (req, res) => {
-    try {
-        const aiAnalysis = await analyzeInsight(req.body.insight);
-        res.json(aiAnalysis).status(200);
-    }
-    catch (error) {
-        res.status(500).send(`Error retrieving insight analysis: ${error.message}`);
-    }
-})
+  const insight = req.body?.insight;
+  if (typeof insight !== "string" || !insight.trim()) {
+    return res.status(400).json({ error: "Missing insight" });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.error("GEMINI_API_KEY is not set");
+    return res.json({ proverb: randomFallback(), fallback: true, reason: "not_configured" });
+  }
+
+  const result = await generateProverb(insight.trim().slice(0, MAX_INPUT_CHARS), apiKey);
+  if (result) {
+    return res.json({ proverb: result.proverb, model: result.model, fallback: false });
+  }
+  res.json({ proverb: randomFallback(), fallback: true, reason: "generation_failed" });
+});
 
 export default router;
