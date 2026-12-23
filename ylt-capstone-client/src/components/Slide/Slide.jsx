@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { useContext, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { IndexContext } from "../../data/IndexProvider.jsx";
+import { IndexContext } from "../../data/IndexContext";
 import { AnimatePresence, motion } from "motion/react";
 import NextButton from "../NextButton/NextButton";
 import Proverb from "../Proverb/Proverb.jsx";

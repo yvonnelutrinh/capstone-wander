@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { Link, useLocation } from "react-router-dom";
 import "./NextButton.scss";
-import { IndexContext } from "../../data/IndexProvider";
+import { IndexContext } from "../../data/IndexContext";
 import { useContext } from "react";
 
 function NextButton() {

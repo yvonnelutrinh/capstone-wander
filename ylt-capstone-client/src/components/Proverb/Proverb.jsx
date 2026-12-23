@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import "./Proverb.scss";
 
-export default function () {
+export default function Proverb() {
   const { insight } = useParams();
 
   return (

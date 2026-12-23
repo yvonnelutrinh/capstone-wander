@@ -28,7 +28,7 @@ export default function ToggleTheme() {
 
   // check for browser default on initial load
   useEffect(() => {
-    const setTheme = async () => {
+    const loadTheme = async () => {
       try {
 
         const response = await axios.get(`${SERVER_URL}:${SERVER_PORT}/theme`);
@@ -53,9 +53,8 @@ export default function ToggleTheme() {
         ).matches;
         applyTheme(prefersDark ? "dark" : "light");
       }
-      // };
-      setTheme();
     };
+    loadTheme();
   }, []);
   // toggle theme
   useEffect(() => {
